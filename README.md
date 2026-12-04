@@ -115,7 +115,8 @@ Use the User View / Ops View button in the navigation bar to open the dashboard 
 
 I recovered this project from archived files and re-verified it in December 2026. The original April 2026 commits are preserved in the history. Checked on Node.js 24.14 with npm 11.11:
 
-- Clean install: `npm ci` in an empty directory installed 148 packages from the lockfile.
+- Clean install: `npm ci` in an empty directory installed 147 packages from the lockfile.
+- Dependencies: `npm audit fix` (without `--force`) updated 30 locked packages within their existing version ranges, including React Router 6.30.3 to 6.30.6, and cut the advisories from 12 to 4. `package.json` and all major versions are unchanged (React 18, Vite 5, React Router 6).
 - TypeScript: `tsc --noEmit` reported zero errors.
 - Production build: `npm run build` succeeded, with no API key present and no key in the output.
 - Reproducible build: two separate clean clones produced identical bundles.
@@ -135,7 +136,7 @@ I recovered this project from archived files and re-verified it in December 2026
 - Known interface issues: the map search box is very narrow at some widths, the dispatch panel shows the robot's internal id (for example `robot-beta`), a resolved report still shows an enabled Dispatch button, and two locations (Middlesex College and Medical Sciences Building) share the same coordinates.
 - Email addresses and phone numbers in the demo data and footer are fictional.
 - There are no automated tests.
-- Dependencies are pinned to their original April 2026 versions. `npm audit` reports advisories in build tooling and in React Router 6. The app uses only fixed internal routes, with no redirects or user-supplied link targets.
+- `npm audit` still reports 4 advisories (2 moderate, 2 high) that only major upgrades fix: Vite 5 to 8 with esbuild (development server only, not in the shipped bundle) and React Router 6 to 7. I did not make those upgrades because they change the toolchain and routing API. The app uses only fixed internal routes, with no redirects, server rendering or user-supplied link targets.
 
 ## Possible next steps
 
