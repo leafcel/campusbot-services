@@ -240,7 +240,7 @@ export default function ReportForm() {
           </button>
 
           <p className="mt-4 text-sm leading-7 text-slate-500">
-            Reports require a location, issue type, and at least 12 characters of description before they can enter the live queue.
+            Reports require a location, issue type, and at least 12 characters of description before they can enter the queue.
           </p>
         </aside>
       </div>

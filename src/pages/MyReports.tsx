@@ -83,7 +83,7 @@ export default function MyReports() {
           <p className="eyebrow">Your Queue</p>
           <h1 className="mt-3 font-display text-4xl font-bold text-slate-950">My Reports</h1>
           <p className="mt-4 text-sm leading-7 text-slate-600">
-            Review live statuses, ETA updates, and the activity timeline for every report in your browser session.
+            Review statuses, ETA estimates, and the activity timeline for every report in your browser session.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -202,7 +202,7 @@ export default function MyReports() {
             </div>
             <h2 className="mt-5 font-display text-2xl font-bold text-slate-950">No reports here yet</h2>
             <p className="mt-3 max-w-md text-sm leading-7 text-slate-500">
-              Submit a campus hazard and it will show up here with live queue status, ETA updates, and the full activity trail.
+              Submit a campus hazard and it will show up here with its queue status, ETA estimate, and the full activity trail.
             </p>
           </div>
         )}

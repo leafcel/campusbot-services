@@ -6,40 +6,9 @@ A dispatch web application for the Modular Campus Service Robot, a six-member mu
 
 ![Operations dashboard with the report queue, robot fleet and dispatch panel](docs/screenshots/ops-dashboard.png)
 
-CampusBot Services lets people report snow and ice hazards on campus, ranks those reports, and lets an operator assign a robot to each one. I built it as my individual contribution to the project. The robot hardware was a team effort, described below.
+CampusBot Services lets a user file snow and ice hazard reports for campus locations, ranks them by priority, and lets an operator assign a robot to each one. It is a browser-based prototype: it runs entirely in one browser with no server, accounts or shared data.
 
-The robot dispatch in this application is simulated. The web app never communicated with the physical robot. The two robots on the dashboard are data records in the browser.
-
-## What the application contains
-
-- 29 campus locations (buildings, residences, crossings, entrances, a bus stop, a parking lot and a facilities yard).
-- Six hazard categories and five severity levels.
-- Deterministic hazard priority scoring, so the same inputs always produce the same queue order.
-- ETA estimation from issue type and severity.
-- Battery-aware simulated robot allocation.
-- An operations dashboard with a filterable queue, a fleet panel and a dispatch panel.
-- A report lifecycle (New, Triaged, In Progress, Resolved) with a timestamped activity log on every report.
-- Reducer-based state management, so the queue, map and dashboard always show the same data.
-- Local storage persistence with version migration of state saved by earlier builds of the app.
-- Google Maps integration (see the note on API keys below).
-
-## Project background
-
-Snow and ice make campus routes hard to use, and the worst cases block people who cannot step around them. Plow windrows close crossings and curb cuts, slush collects at building approaches, drifts narrow entrances, and refrozen patches form on busy paths. Our team set out to build a modular robotic platform that addresses campus accessibility and winter maintenance, starting with those hazards. Modularity meant a robot that could take different attachments for different jobs.
-
-A robot like that needs to know where it is wanted and in what order. CampusBot Services is the coordination layer for that: people report a hazard against a known location, operations staff work a shared queue, and everyone sees the same status.
-
-## Team contributions
-
-The robot was designed and built by the whole six-member team. These areas were collaborative team work, not mine alone:
-
-- Mechanical design and drivetrain development
-- Modular quick-attach mechanisms
-- CAD modelling in Onshape
-- Arduino-based motor control and sensor systems
-- Electronics integration
-- Engineering decision matrices and risk analysis
-- Physical prototype development and testing
+Robot dispatch is simulated. The app never communicated with the physical robot. The two robots on the dashboard are data records in the browser.
 
 ## My contribution
 
@@ -51,25 +20,48 @@ I developed the dispatch web application in this repository:
 - The operations dashboard, the My Reports page and the activity timeline.
 - The 29-location campus dataset and the seed data used for demonstrations.
 
-## Screenshots
+## Team and project background
+
+Snow and ice make campus routes hard to use, and the worst cases block people who cannot step around them: plow windrows close crossings and curb cuts, slush collects at building approaches, and refrozen patches form on busy paths. Our team built a modular robotic platform for campus accessibility and winter maintenance, with interchangeable attachments for different jobs. The web app models how reports for those hazards could be ranked and assigned to a robot.
+
+The robot was designed and built by the whole six-member team. These areas were collaborative team work, not mine alone:
+
+- Mechanical design and drivetrain development
+- Modular quick-attach mechanisms
+- CAD modelling in Onshape
+- Arduino-based motor control and sensor systems
+- Electronics integration
+- Engineering decision matrices and risk analysis
+- Physical prototype development and testing
+
+## What the application does
+
+- 29 campus locations, six hazard categories and five severity levels.
+- A report form that requires a location, issue type, severity and a description of at least 12 characters. Reporters can be anonymous, student or staff, with an optional email for the last two.
+- Deterministic hazard priority scoring and ETA estimation (formulas below).
+- Battery-aware simulated robot allocation.
+- An operations dashboard with a filterable queue, a fleet panel and a dispatch panel.
+- A report lifecycle (New, Triaged, In Progress, Resolved) with a timestamped activity log on every report.
+- A My Reports page to filter, sort, edit and remove reports stored in the current browser.
+- A Google Maps view with report markers, filters, location search and a coordinate editor.
+- Reducer-based state management, so the queue, map and dashboard always show the same data.
+- Local storage persistence with migration of state saved by earlier builds.
+
+### Screenshots
 
 | | |
 |---|---|
-| ![Home](docs/screenshots/home.png) Home page with live counts | ![Submit report](docs/screenshots/submit-report.png) Report form with ETA preview |
+| ![Home](docs/screenshots/home.png) Home page | ![Submit report](docs/screenshots/submit-report.png) Report form with ETA preview |
 | ![My Reports](docs/screenshots/my-reports.png) My Reports | ![Campus map](docs/screenshots/campus-map.png) Campus map with report markers |
 | ![Dispatch](docs/screenshots/ops-dispatch.png) Dispatching a robot | ![Complete](docs/screenshots/ops-complete.png) Completing a report |
 
-The screenshots were captured on April 9, 2026. The map screenshot shows the Google Maps integration working at that time. Priority scores in the screenshots are higher than a fresh install shows, because the score includes time spent waiting and the browser had been in use for several days.
+The screenshots were captured on April 9, 2026. Since then a few labels were reworded to describe the simulation more accurately. Priority scores in the screenshots are higher than a fresh install shows, because the score includes waiting time and the browser had been in use for several days. The map screenshot shows the Google Maps integration working at that time.
 
 ## How it works
 
-### Reporting and the queue
-
-A report needs a location, an issue type, a severity from 1 to 5, and a description of at least 12 characters. The reporter can be anonymous, a student or staff; an optional email is accepted for the last two. Reports start as New and move through Triaged and In Progress to Resolved. Every change adds an entry to the report's timeline.
-
 ### Priority and ETA
 
-All of this is in `src/types/index.ts` and `src/context/AppContext.tsx`.
+The logic is in `src/types/index.ts` and `src/context/AppContext.tsx`.
 
 - Priority score = severity x 10 + minutes waiting / 10 + 3 for each additional unresolved report at the same location.
 - ETA in minutes = round(base minutes for the issue type x severity multiplier + 6).
@@ -79,19 +71,17 @@ All of this is in `src/types/index.ts` and `src/context/AppContext.tsx`.
 
 ### Simulated robot dispatch
 
-The store holds two robots, Robot A and Robot B, each with a status (Available or Busy), a battery percentage and a current assignment. When an operator dispatches a report, the app either uses the robot they chose or picks the available robot with the highest battery. If no robot is free, dispatch is refused. Dispatching sets the report to In Progress, marks the robot Busy and records the ETA. Completing the report resolves it and frees the robot.
+The store holds two robots, Robot A and Robot B, each with a status (Available or Busy), a battery percentage and a current assignment. When an operator dispatches a report, the app uses the robot they chose or the available robot with the highest battery. If no robot is free, dispatch is refused. Dispatching sets the report to In Progress, marks the robot Busy and records the ETA. Completing the report resolves it and frees the robot. Battery values are fixed numbers in the seed data. Nothing is sent to or received from a robot.
 
-Battery values are fixed numbers in the seed data. Nothing is sent to a robot and nothing is received from one.
+### Google Maps
 
-### Campus map
+The map page uses the Google Maps JavaScript API through `@react-google-maps/api`. It shows a hybrid map with one marker per location that has matching reports, sized by report count and coloured by the highest severity. In Ops View, a coordinate editor lets you click the map to move a location's pin and save the override.
 
-The map page uses the Google Maps JavaScript API through `@react-google-maps/api`. It shows a hybrid map with one marker per location that has matching reports. Marker size follows the report count and colour follows the highest severity. The page has filters, location search and a side panel with dispatch and complete buttons for each report. In Ops View, a coordinate editor lets you click the map to move a location's pin and save the override; overrides can be reset.
-
-Google Maps integration was implemented and working during the original project. Running it today needs a separately configured API key from a Google Cloud project with billing enabled. The repository does not include a key. Without one, the map page shows a message asking for a key and every other page works normally.
+The integration was implemented and working during the original project. Running it today needs a separately configured API key from a Google Cloud project with billing enabled. The repository does not include a key. Without one, the map page shows a message asking for a key and every other page works normally.
 
 ### State and persistence
 
-A single `useReducer` store in `AppContext` holds reports, robots, location overrides and interface preferences. Every page reads and writes through the `useApp()` hook. The store is saved to local storage under the key `western-snow-app-v3` on every change. On load, the app migrates state saved by earlier builds (the `wsr_*_v2` keys): it normalises issue types, statuses, robot ids and activity logs, and it resets saved map coordinates when the location dataset version changes. There is no server.
+One `useReducer` store in `AppContext` holds reports, robots, location overrides and interface preferences, and every page reads and writes through the `useApp()` hook. The store is saved to the browser's local storage under `western-snow-app-v3` on every change. On load, the app migrates state saved by earlier builds (the `wsr_*_v2` keys): it normalises issue types, statuses, robot ids and activity logs, and resets saved map coordinates when the location dataset version changes.
 
 ## Architecture
 
@@ -105,20 +95,14 @@ src/
   types/            Domain types and pure functions for ETA, priority and formatting
 ```
 
-## Technology
-
-- React 18, TypeScript 5 (strict mode), Vite 5
-- React Router 6
-- Tailwind CSS 3 and lucide-react icons
-- Google Maps JavaScript API via `@react-google-maps/api`
-- No backend and no test framework
+Built with React 18, TypeScript 5 (strict mode), Vite 5, React Router 6, Tailwind CSS 3, lucide-react and `@react-google-maps/api`. There is no backend and no test framework.
 
 ## Run it locally
 
-Vite 5 needs Node.js 18 or later. The steps below were verified on a clean copy of the project (no existing `node_modules`, no `.env`) with Node.js 24.14 and npm 11.11.
+Vite 5 needs Node.js 18 or later.
 
 ```bash
-npm install
+npm ci
 npm run build     # type-checks, then builds to dist/
 npm run dev       # development server at http://localhost:5173
 ```
@@ -127,10 +111,22 @@ To enable the map, copy `.env.example` to `.env` (`cp .env.example .env`, or `co
 
 Use the User View / Ops View button in the navigation bar to open the dashboard and the coordinate editor. To reset the demo data, delete the `western-snow-app-v3` entry in the browser's local storage.
 
+## Build and verification
+
+I recovered this project from archived files and re-verified it in December 2026. The original April 2026 commits are preserved in the history. Checked on Node.js 24.14 with npm 11.11:
+
+- Clean install: `npm ci` in an empty directory installed 148 packages from the lockfile.
+- TypeScript: `tsc --noEmit` reported zero errors.
+- Production build: `npm run build` succeeded, with no API key present and no key in the output.
+- Reproducible build: two separate clean clones produced identical bundles.
+- Browser checks (headless Chrome, no API key): submitting a report, dispatching it to a robot, completing it, and reloading the page with the data persisted.
+- Migration: state saved in the older `wsr_*_v2` format loaded and was converted to the current format.
+- Not re-tested: the live map. The original key's project no longer has billing enabled, so the April 9 screenshot is the evidence that it worked.
+
 ## Limitations
 
-- Robot dispatch is simulated. The app does not talk to the physical robot.
-- There is no backend. Data lives in one browser's local storage, so reports are not shared between devices or users, and My Reports lists every report in that browser.
+- Robot dispatch is simulated and the app does not talk to the physical robot.
+- There is no backend. Data lives in one browser's local storage, so nothing is shared between devices or users, and My Reports lists every report in that browser.
 - Ops View is a toggle in the interface, not a login.
 - The photo field stores the file name only. The image is not uploaded.
 - ETA is a formula and is set once at dispatch. It does not count down.
@@ -139,16 +135,14 @@ Use the User View / Ops View button in the navigation bar to open the dashboard 
 - Known interface issues: the map search box is very narrow at some widths, the dispatch panel shows the robot's internal id (for example `robot-beta`), a resolved report still shows an enabled Dispatch button, and two locations (Middlesex College and Medical Sciences Building) share the same coordinates.
 - Email addresses and phone numbers in the demo data and footer are fictional.
 - There are no automated tests.
-- `npm audit` reports known advisories in build-tool dependencies. Dependency versions are unchanged from the original April 2026 build.
+- Dependencies are pinned to their original April 2026 versions. `npm audit` reports advisories in build tooling and in React Router 6. The app uses only fixed internal routes, with no redirects or user-supplied link targets.
 
 ## Possible next steps
 
 - A backend with accounts, so reports are shared and Ops View is protected.
 - An interface to the robot controller for live position, battery and task status.
 - Route-based ETA from the robot's position.
-- Photo upload.
-- Unit tests for the ETA, priority and reducer logic.
-- Dependency upgrades.
+- Photo upload, unit tests for the ETA, priority and reducer logic, and dependency upgrades.
 
 ## Acknowledgements
 

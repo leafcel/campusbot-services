@@ -637,7 +637,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
 
     dispatch({ type: 'ADD_REPORT', payload: report })
-    showToast('success', 'Report submitted. It is now in the live queue.')
+    showToast('success', 'Report submitted. It is now in the queue.')
     return reportId
   }, [showToast])
 

@@ -22,7 +22,7 @@ export default function Footer() {
           <div className="mt-6 flex flex-wrap gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold">
               <Bot className="h-4 w-4 text-western-gold" />
-              Live fleet dispatch
+              Simulated fleet dispatch
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold">
               <MapPinned className="h-4 w-4 text-western-gold" />

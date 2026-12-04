@@ -198,7 +198,7 @@ export default function CampusMap() {
   return (
     <div className="space-y-5">
       <div className="rounded-[2rem] border border-white/60 bg-white p-5 shadow-[0_30px_90px_rgba(26,18,44,0.08)]">
-        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-western-purple/60">Accurate Campus Routing</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-western-purple/60">Campus Hotspots</p>
         <h1 className="mt-2 font-display text-3xl font-bold text-slate-950">Western Campus Map</h1>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
           Google Maps keeps each campus hotspot pinned to the right building while queue, dispatch,

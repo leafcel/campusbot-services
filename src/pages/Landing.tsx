@@ -21,14 +21,14 @@ export default function Landing() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-2 text-sm font-semibold text-western-gold">
               <Snowflake className="h-4 w-4" />
-              Campus winter response is live
+              Campus winter response prototype
             </div>
             <h1 className="mt-8 max-w-3xl font-display text-5xl font-bold leading-tight text-white sm:text-6xl">
               Precise map dispatch for campus snow incidents.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]">
-              Report hazards in seconds, triage them in one shared queue, and dispatch the best
-              robot with a deterministic ETA that stays synchronized across every screen.
+              Report hazards in seconds, triage them in one queue, and dispatch the best
+              robot with a deterministic ETA that stays consistent across every page.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
@@ -86,10 +86,9 @@ export default function Landing() {
           </div>
           <div className="panel p-6">
             <p className="eyebrow">Map accuracy</p>
-            <h2 className="mt-3 font-display text-3xl font-bold text-slate-950">Real live hotspots</h2>
+            <h2 className="mt-3 font-display text-3xl font-bold text-slate-950">Real map hotspots</h2>
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              Western campus locations now sit on live Google Maps coordinates for cleaner building-level
-              routing and sharper dispatch decisions.
+              Western campus locations are pinned to Google Maps coordinates for cleaner building-level placement.
             </p>
           </div>
           <div className="panel p-6">
@@ -141,7 +140,7 @@ export default function Landing() {
             <h2 className="mt-3 font-display text-3xl font-bold text-slate-950">Winter first, modular next</h2>
             <p className="mt-4 text-sm leading-7 text-slate-600">
               The dispatch stack is already structured for more than snow. The locked service page previews how
-              the same routing and fleet model can support other campus operations.
+              the same dispatch and fleet model can support other campus operations.
             </p>
             <Link
               to="/services"

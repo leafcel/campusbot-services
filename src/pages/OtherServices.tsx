@@ -17,7 +17,7 @@ export default function OtherServices() {
             <p className="eyebrow">Platform Modularity</p>
             <h1 className="mt-3 font-display text-4xl font-bold text-slate-950">Other Services</h1>
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              The same queueing, routing, robot telemetry, and campus map foundations can support future
+              The same queueing, dispatch, robot status, and campus map foundations can support future
               attachments beyond winter response. These service modules are intentionally locked while the snow
               workflow is refined.
             </p>

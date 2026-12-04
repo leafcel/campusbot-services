@@ -157,7 +157,7 @@ export default function AdminDashboard() {
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="eyebrow">Queue</p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-slate-950">Live report queue</h2>
+              <h2 className="mt-2 font-display text-3xl font-bold text-slate-950">Report queue</h2>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               <select
