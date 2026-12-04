@@ -4,6 +4,10 @@ A dispatch web application for the Modular Campus Service Robot, a six-member mu
 
 **Our team placed first in the Robotics category and third overall at Western Engineering's 2026 ES 1050 Winter Showcase.** See [project evidence](#project-evidence).
 
+**Live demo: <https://campusbot-services.netlify.app/>**
+
+The demo runs entirely in your browser and robot dispatch is simulated. Google Maps needs a separate API key, so the Campus Map page shows a key-required message in the hosted demo and every other page works. To see the map, [run it locally](#run-it-locally) with your own key.
+
 ![Operations dashboard with the report queue, robot fleet and dispatch panel](docs/screenshots/ops-dashboard.png)
 
 CampusBot Services lets a user file snow and ice hazard reports for campus locations, ranks them by priority, and lets an operator assign a robot to each one. It is a browser-based prototype: it runs entirely in one browser with no server, accounts or shared data.
