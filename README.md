@@ -177,5 +177,3 @@ I recovered this project from archived files and re-verified it in December 2026
 ## Acknowledgements
 
 Thank you to my teammates on the six-member ES 1050 Modular Campus Service Robot team. The robot is the result of the whole team's work, and the photographs and drawings in `docs/hardware` come from the team's project.
-
-CampusBot Services is a student project and is not affiliated with or endorsed by Western University.
