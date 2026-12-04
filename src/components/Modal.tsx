@@ -43,13 +43,13 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md', f
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-fade-in"
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={onClose}
       />
 
       {/* Panel */}
       <div className={`relative bg-white rounded-2xl shadow-2xl w-full ${SIZES[size]}
-                       max-h-[90vh] flex flex-col animate-slide-up`}>
+                       max-h-[90vh] flex flex-col`}>
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <h2 id="modal-title" className="font-display font-semibold text-gray-900 text-lg">

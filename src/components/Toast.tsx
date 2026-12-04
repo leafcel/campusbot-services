@@ -22,7 +22,7 @@ function Toast({ toast }: { toast: ToastMessage }) {
 
   return (
     <div
-      className={`flex items-start gap-3 p-4 rounded-xl shadow-lg border animate-slide-up
+      className={`flex items-start gap-3 rounded-xl border p-4 shadow-lg
                   ${bg} ${border} ${text}`}
       role="alert"
       aria-live="polite"
@@ -32,7 +32,7 @@ function Toast({ toast }: { toast: ToastMessage }) {
       <button
         onClick={() => dismissToast(toast.id)}
         aria-label="Dismiss notification"
-        className="flex-shrink-0 opacity-50 hover:opacity-100 transition-opacity"
+        className="flex-shrink-0 opacity-50 transition-opacity hover:opacity-100"
       >
         <X className="w-4 h-4" />
       </button>
@@ -47,7 +47,7 @@ export default function ToastContainer() {
 
   return (
     <div
-      className="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 w-full max-w-sm"
+      className="fixed bottom-5 right-5 z-[100] flex w-full max-w-sm flex-col gap-2 px-4 sm:px-0"
       aria-label="Notifications"
     >
       {toasts.map(t => <Toast key={t.id} toast={t} />)}

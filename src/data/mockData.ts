@@ -1,250 +1,218 @@
-// ─────────────────────────────────────────────────────────────────
-// src/data/mockData.ts  –  Seed data for campus locations, reports,
-//                          and robot telemetry
-// ─────────────────────────────────────────────────────────────────
-import type { CampusLocation, Report, Robot } from '../types';
+import {
+  calculateEtaMinutes,
+  calculatePriorityScore,
+  type ActivityLogEntry,
+  type Report,
+  type ReportStatus,
+  type Robot,
+  type RobotId,
+} from '../types'
 
-// ── Campus Locations (real WGS-84 GPS coords for Western University) ─
-export const CAMPUS_LOCATIONS: CampusLocation[] = [
-  // Central academic core
-  { id: 'ucc',         name: 'University Community Centre', shortName: 'UCC',          lat: 43.0096, lng: -81.2737, zone: 'central', type: 'building'  },
-  { id: 'weldon',      name: 'Weldon Library',              shortName: 'Weldon',        lat: 43.0085, lng: -81.2726, zone: 'central', type: 'building'  },
-  { id: 'alumni',      name: 'Alumni Hall',                 shortName: 'Alumni Hall',   lat: 43.0104, lng: -81.2722, zone: 'central', type: 'building'  },
-  { id: 'thames',      name: 'Thames Hall',                 shortName: 'Thames Hall',   lat: 43.0100, lng: -81.2750, zone: 'central', type: 'building'  },
-  { id: 'nat_sci',     name: 'Natural Sciences Centre',     shortName: 'Nat Sci',       lat: 43.0082, lng: -81.2700, zone: 'central', type: 'building'  },
-  { id: 'middlesex',   name: 'Middlesex College',           shortName: 'Middlesex',     lat: 43.0092, lng: -81.2762, zone: 'central', type: 'building'  },
-  // Affiliated west colleges
-  { id: 'huron',       name: 'Huron University College',    shortName: 'Huron',         lat: 43.0127, lng: -81.2789, zone: 'west',    type: 'building'  },
-  { id: 'brescia',     name: 'Brescia University College',  shortName: 'Brescia',       lat: 43.0082, lng: -81.2795, zone: 'west',    type: 'building'  },
-  // Engineering & science (NE)
-  { id: 'engineering', name: 'Spencer Engineering Building',shortName: 'Engineering',   lat: 43.0117, lng: -81.2690, zone: 'east',    type: 'building'  },
-  { id: 'western_sci', name: 'Western Science Centre',      shortName: 'Sci Centre',    lat: 43.0106, lng: -81.2695, zone: 'east',    type: 'building'  },
-  // Health sciences (SE)
-  { id: 'med_sci',     name: 'Medical Sciences Building',   shortName: 'Med Sci',       lat: 43.0062, lng: -81.2688, zone: 'east',    type: 'building'  },
-  { id: 'elborn',      name: 'Elborn College',              shortName: 'Elborn',        lat: 43.0070, lng: -81.2742, zone: 'east',    type: 'building'  },
-  // South / athletics
-  { id: 'kinesiology', name: 'Thompson Recreation Centre',  shortName: 'Thompson Rec',  lat: 43.0068, lng: -81.2748, zone: 'south',   type: 'building'  },
-  { id: 'parking_a',   name: 'TD Stadium',                  shortName: 'TD Stadium',    lat: 43.0074, lng: -81.2782, zone: 'south',   type: 'building'  },
-  // Affiliated east
-  { id: 'kings',       name: "King's University College",   shortName: "King's",        lat: 43.0047, lng: -81.2660, zone: 'east',    type: 'building'  },
-  // Roads / crossings
-  { id: 'western_rd',  name: 'Western Rd / Sarnia Entrance',shortName: 'Western Rd',    lat: 43.0133, lng: -81.2751, zone: 'north',   type: 'crossing'  },
-  { id: 'springett',   name: 'Springett Dr Entrance',       shortName: 'Springett Dr',  lat: 43.0115, lng: -81.2662, zone: 'north',   type: 'entrance'  },
-  { id: 'somerset',    name: 'Perth Drive (South Loop)',     shortName: 'Perth Dr',      lat: 43.0068, lng: -81.2721, zone: 'south',   type: 'road'      },
-];
-
-// ── Helper: timestamp X hours ago ───────────────────────────────
-function hoursAgo(h: number): string {
-  return new Date(Date.now() - h * 3_600_000).toISOString();
+function hoursAgo(hours: number): string {
+  return new Date(Date.now() - hours * 60 * 60 * 1000).toISOString()
 }
 
-// ── Seed Reports ────────────────────────────────────────────────
-export const SEED_REPORTS: Report[] = [
-  {
-    id: 'rpt_001',
-    locationId: 'ucc',
-    locationName: 'University Community Centre',
-    issueType: 'windrow_curb',
-    severity: 5,
-    accessibilityImpact: true,
-    description: 'Large windrow (~60 cm) blocking the main wheelchair ramp at UCC south entrance. Deposited overnight by snowplows. Completely impassable for wheelchair users.',
-    reporterType: 'staff',
-    contact: 'facilities@uwo.ca',
-    status: 'in_progress',
-    createdAt: hoursAgo(6),
-    updatedAt: hoursAgo(2),
-    priorityScore: 85,
-    assignedRobot: 'robot_a',
-    internalNotes: ['Confirmed by patrol at 07:15', 'Robot dispatched 08:00 – ETA 15 min'],
-    publicNotes: ['SnowBot Alpha is currently en route to clear this location.'],
-    activityLog: [
-      { id: 'a1', timestamp: hoursAgo(6),   action: 'Report Created',       actor: 'Staff Member'  },
-      { id: 'a2', timestamp: hoursAgo(5),   action: 'Status → Triaged',     actor: 'Ops Team'      },
-      { id: 'a3', timestamp: hoursAgo(2),   action: 'Status → In Progress', note: 'SnowBot Alpha dispatched', actor: 'Ops Team' },
-    ],
-  },
-  {
-    id: 'rpt_002',
-    locationId: 'weldon',
-    locationName: 'Weldon Library',
-    issueType: 'icy_patch',
-    severity: 4,
-    accessibilityImpact: false,
-    description: 'Significant ice sheet on the north approach path, approximately 3 m wide. Very slippery – one near-fall witnessed this morning.',
-    reporterType: 'student',
-    contact: 'student1@uwo.ca',
-    status: 'triaged',
-    createdAt: hoursAgo(4),
-    updatedAt: hoursAgo(3),
-    priorityScore: 62,
-    internalNotes: ['Second report corroborates this location'],
-    publicNotes: [],
-    activityLog: [
-      { id: 'b1', timestamp: hoursAgo(4), action: 'Report Created',   actor: 'Student'  },
-      { id: 'b2', timestamp: hoursAgo(3), action: 'Status → Triaged', actor: 'Ops Team' },
-    ],
-  },
-  {
-    id: 'rpt_003',
-    locationId: 'western_rd',
-    locationName: 'Western Rd Crossing',
-    issueType: 'windrow_crossing',
-    severity: 5,
-    accessibilityImpact: true,
-    description: 'Massive windrow from the early-morning plow run is completely blocking the pedestrian crossing on Western Rd at the main campus entrance. Students are being forced to walk in traffic.',
-    reporterType: 'student',
-    status: 'new',
-    createdAt: hoursAgo(1),
-    updatedAt: hoursAgo(1),
-    priorityScore: 78,
-    internalNotes: [],
-    publicNotes: [],
-    activityLog: [
-      { id: 'c1', timestamp: hoursAgo(1), action: 'Report Created', actor: 'Student' },
-    ],
-  },
-  {
-    id: 'rpt_004',
-    locationId: 'brescia',
-    locationName: 'Brescia University College',
-    issueType: 'entrance_blocked',
-    severity: 3,
-    accessibilityImpact: false,
-    description: 'Snow accumulation is blocking the east-side entrance, narrowing the path to about 40 cm. Passable but difficult with bags or bikes.',
-    reporterType: 'staff',
-    contact: 'brescia.admin@uwo.ca',
-    status: 'new',
-    createdAt: hoursAgo(2),
-    updatedAt: hoursAgo(2),
-    priorityScore: 38,
-    internalNotes: [],
-    publicNotes: [],
-    activityLog: [
-      { id: 'd1', timestamp: hoursAgo(2), action: 'Report Created', actor: 'Staff Member' },
-    ],
-  },
-  {
-    id: 'rpt_005',
-    locationId: 'middlesex',
-    locationName: 'Middlesex College',
-    issueType: 'slush_buildup',
-    severity: 2,
-    accessibilityImpact: false,
-    description: 'Slush about 15 cm deep at the bike parking area. Bikes are getting stuck and it is soaking footwear.',
-    reporterType: 'student',
-    status: 'resolved',
-    createdAt: hoursAgo(24),
-    updatedAt: hoursAgo(18),
-    priorityScore: 25,
-    assignedRobot: 'robot_b',
-    internalNotes: ['Cleared by Robot Beta at 16:00 yesterday'],
-    publicNotes: ['This issue has been resolved. Area is now clear.'],
-    activityLog: [
-      { id: 'e1', timestamp: hoursAgo(24), action: 'Report Created',       actor: 'Student'       },
-      { id: 'e2', timestamp: hoursAgo(22), action: 'Status → Triaged',     actor: 'Ops Team'      },
-      { id: 'e3', timestamp: hoursAgo(20), action: 'Status → In Progress', note: 'SnowBot Beta dispatched', actor: 'Ops Team' },
-      { id: 'e4', timestamp: hoursAgo(18), action: 'Status → Resolved',    note: 'Area fully cleared', actor: 'SnowBot Beta' },
-    ],
-  },
-  {
-    id: 'rpt_006',
-    locationId: 'engineering',
-    locationName: 'Spencer Engineering',
-    issueType: 'staircase_blocked',
-    severity: 4,
-    accessibilityImpact: true,
-    description: 'Main staircase to Spencer Engineering Building is covered in compacted ice and hard-packed snow. Handrail also icy – very dangerous.',
-    reporterType: 'student',
-    status: 'triaged',
-    createdAt: hoursAgo(3),
-    updatedAt: hoursAgo(2),
-    priorityScore: 68,
-    internalNotes: ['Facilities team notified; salt applied but staircase still hazardous'],
-    publicNotes: [],
-    activityLog: [
-      { id: 'f1', timestamp: hoursAgo(3), action: 'Report Created',   actor: 'Student'  },
-      { id: 'f2', timestamp: hoursAgo(2), action: 'Status → Triaged', actor: 'Ops Team' },
-    ],
-  },
-  {
-    id: 'rpt_007',
-    locationId: 'nat_sci',
-    locationName: 'Natural Sciences Centre',
-    issueType: 'icy_patch',
-    severity: 3,
-    accessibilityImpact: false,
-    description: 'Icy walkway between Nat Sci and Alumni Hall, about 20 m long. Appeared overnight as meltwater refroze.',
-    reporterType: 'anonymous',
-    status: 'new',
-    createdAt: hoursAgo(0.5),
-    updatedAt: hoursAgo(0.5),
-    priorityScore: 32,
-    internalNotes: [],
-    publicNotes: [],
-    activityLog: [
-      { id: 'g1', timestamp: hoursAgo(0.5), action: 'Report Created', actor: 'Anonymous' },
-    ],
-  },
-  {
-    id: 'rpt_008',
-    locationId: 'somerset',
-    locationName: 'Somerset Dr Loop',
-    issueType: 'windrow_curb',
-    severity: 2,
-    accessibilityImpact: false,
-    description: 'Growing windrow at the bus stop curb on Somerset Dr. Currently ~30 cm – getting larger with ongoing snowfall.',
-    reporterType: 'student',
-    status: 'new',
-    createdAt: hoursAgo(5),
-    updatedAt: hoursAgo(5),
-    priorityScore: 28,
-    internalNotes: [],
-    publicNotes: [],
-    activityLog: [
-      { id: 'h1', timestamp: hoursAgo(5), action: 'Report Created', actor: 'Student' },
-    ],
-  },
-  {
-    id: 'rpt_009',
-    locationId: 'kings',
-    locationName: "King's University College",
-    issueType: 'entrance_blocked',
-    severity: 3,
-    accessibilityImpact: true,
-    description: "Snow drift completely blocking the accessible entrance ramp at King's. The main stairs are clear but the ramp is buried.",
-    reporterType: 'staff',
-    contact: 'kings.facilities@uwo.ca',
-    status: 'triaged',
-    createdAt: hoursAgo(7),
-    updatedAt: hoursAgo(5),
-    priorityScore: 55,
-    internalNotes: [],
-    publicNotes: [],
-    activityLog: [
-      { id: 'i1', timestamp: hoursAgo(7), action: 'Report Created',   actor: 'Staff Member' },
-      { id: 'i2', timestamp: hoursAgo(5), action: 'Status → Triaged', actor: 'Ops Team'     },
-    ],
-  },
-];
+function buildActivityLog(entries: Array<[number, string, string]>): ActivityLogEntry[] {
+  return entries.map(([hours, action, detail]) => ({
+    ts: hoursAgo(hours),
+    action,
+    detail,
+  }))
+}
 
-// ── Robot fleet telemetry ────────────────────────────────────────
+function buildReport(input: {
+  id: string
+  locationId: string
+  issueType: Report['issueType']
+  severity: number
+  description: string
+  reporterType: Report['reporterType']
+  contact?: string
+  status: ReportStatus
+  createdHoursAgo: number
+  updatedHoursAgo: number
+  assignedRobotId?: RobotId
+  activityLog: ActivityLogEntry[]
+}): Report {
+  const createdAt = hoursAgo(input.createdHoursAgo)
+  const updatedAt = hoursAgo(input.updatedHoursAgo)
+  return {
+    id: input.id,
+    locationId: input.locationId,
+    issueType: input.issueType,
+    severity: input.severity,
+    description: input.description,
+    reporterType: input.reporterType,
+    contact: input.contact,
+    status: input.status,
+    createdAt,
+    updatedAt,
+    assignedRobotId: input.assignedRobotId,
+    priorityScore: 0,
+    etaMinutes:
+      input.status === 'InProgress'
+        ? calculateEtaMinutes(input.issueType, input.severity)
+        : null,
+    activityLog: input.activityLog,
+  }
+}
+
+const rawReports: Report[] = [
+  buildReport({
+    id: 'report-ucc-01',
+    locationId: 'ucc',
+    issueType: 'Windrow Blocking Curb Cut',
+    severity: 5,
+    description:
+      'A plow windrow is blocking the south curb cut outside the UCC. Mobility devices cannot pass through.',
+    reporterType: 'staff',
+    contact: 'facilities@example.com',
+    status: 'InProgress',
+    createdHoursAgo: 4.5,
+    updatedHoursAgo: 0.4,
+    assignedRobotId: 'robot-alpha',
+    activityLog: buildActivityLog([
+      [4.5, 'Reported', 'Submitted by campus operations lead.'],
+      [3.9, 'Triaged', 'Severity confirmed after patrol review.'],
+      [0.4, 'Dispatched', 'Robot A sent to the UCC curb cut.'],
+    ]),
+  }),
+  buildReport({
+    id: 'report-weldon-01',
+    locationId: 'weldon-library',
+    issueType: 'Icy Patch',
+    severity: 4,
+    description:
+      'Wide refrozen ice sheet on the north path beside Weldon Library. Pedestrians are detouring into the roadway.',
+    reporterType: 'student',
+    contact: 'student.services@example.com',
+    status: 'Triaged',
+    createdHoursAgo: 3.8,
+    updatedHoursAgo: 2.9,
+    activityLog: buildActivityLog([
+      [3.8, 'Reported', 'Student submitted a campus hazard report.'],
+      [2.9, 'Triaged', 'Ops team verified location and severity.'],
+    ]),
+  }),
+  buildReport({
+    id: 'report-western-rd-01',
+    locationId: 'alumni-hall',
+    issueType: 'Windrow Blocking Crossing',
+    severity: 5,
+    description:
+      'A high windrow is forcing students into a narrow crossing line beside the Alumni Hall entrance.',
+    reporterType: 'anonymous',
+    status: 'New',
+    createdHoursAgo: 1.2,
+    updatedHoursAgo: 1.2,
+    activityLog: buildActivityLog([[1.2, 'Reported', 'Anonymous report created from mobile web.']]),
+  }),
+  buildReport({
+    id: 'report-engineering-01',
+    locationId: 'spencer-engineering',
+    issueType: 'Staircase Blocked',
+    severity: 4,
+    description:
+      'Packed snow has built up along the main exterior staircase and is covering multiple treads.',
+    reporterType: 'student',
+    status: 'Triaged',
+    createdHoursAgo: 5.1,
+    updatedHoursAgo: 4.2,
+    activityLog: buildActivityLog([
+      [5.1, 'Reported', 'Student reported blocked stairs near engineering.'],
+      [4.2, 'Triaged', 'Ops confirmed stair access issue and queued response.'],
+    ]),
+  }),
+  buildReport({
+    id: 'report-perth-01',
+    locationId: 'natural-sciences-centre',
+    issueType: 'Windrow Blocking Crossing',
+    severity: 3,
+    description:
+      'A crossing line beside the north entrance is narrowed by plow snow and slush, slowing foot traffic between classes.',
+    reporterType: 'staff',
+    status: 'New',
+    createdHoursAgo: 2.1,
+    updatedHoursAgo: 2.1,
+    activityLog: buildActivityLog([[2.1, 'Reported', 'Transit support staff filed a new report.']]),
+  }),
+  buildReport({
+    id: 'report-kings-01',
+    locationId: 'thames-hall',
+    issueType: 'Entrance Blocked',
+    severity: 3,
+    description:
+      'Drifted snow is narrowing the south entrance approach at Thames Hall and creating a difficult pinch point.',
+    reporterType: 'staff',
+    contact: 'facilities@example.com',
+    status: 'New',
+    createdHoursAgo: 6.4,
+    updatedHoursAgo: 6.4,
+    activityLog: buildActivityLog([[6.4, 'Reported', 'Facilities team created a new entrance blockage report.']]),
+  }),
+  buildReport({
+    id: 'report-middlesex-01',
+    locationId: 'middlesex-college',
+    issueType: 'Slush Buildup',
+    severity: 2,
+    description:
+      'Slush is pooling beside the bike racks and soaking through shoes on the main approach.',
+    reporterType: 'student',
+    status: 'Resolved',
+    createdHoursAgo: 28,
+    updatedHoursAgo: 23,
+    assignedRobotId: 'robot-beta',
+    activityLog: buildActivityLog([
+      [28, 'Reported', 'Bike commuter reported deep slush near the racks.'],
+      [27.2, 'Triaged', 'Ops marked the report ready for dispatch.'],
+      [26.8, 'Dispatched', 'Robot B was assigned to the Middlesex route.'],
+      [23, 'Resolved', 'Clearing completed and route reopened.'],
+    ]),
+  }),
+  buildReport({
+    id: 'report-ucc-02',
+    locationId: 'ucc',
+    issueType: 'Icy Patch',
+    severity: 3,
+    description:
+      'A slick patch has formed beside the same UCC south entrance curb cut where the windrow is stacked.',
+    reporterType: 'student',
+    status: 'New',
+    createdHoursAgo: 0.9,
+    updatedHoursAgo: 0.9,
+    activityLog: buildActivityLog([[0.9, 'Reported', 'Second report submitted at the same location.']]),
+  }),
+]
+
+const activeCountsByLocation = rawReports
+  .filter((report) => report.status !== 'Resolved')
+  .reduce<Record<string, number>>((counts, report) => {
+    counts[report.locationId] = (counts[report.locationId] ?? 0) + 1
+    return counts
+  }, {})
+
+export const SEED_REPORTS: Report[] = rawReports.map((report) => ({
+  ...report,
+  priorityScore: calculatePriorityScore(report, activeCountsByLocation[report.locationId] ?? 1),
+}))
+
 export const SEED_ROBOTS: Robot[] = [
   {
-    id: 'robot_a',
-    name: 'SnowBot Alpha',
-    status: 'busy',
-    battery: 78,
-    currentTask: 'Clearing UCC south entrance windrow (rpt_001)',
-    eta: '~15 min',
-    location: 'University Community Centre',
+    id: 'robot-alpha',
+    name: 'Robot A',
+    status: 'Busy',
+    batteryPct: 84,
+    currentReportId: 'report-ucc-01',
+    etaMinutes: calculateEtaMinutes('Windrow Blocking Curb Cut', 5),
     lastUpdated: new Date().toISOString(),
   },
   {
-    id: 'robot_b',
-    name: 'SnowBot Beta',
-    status: 'available',
-    battery: 92,
-    location: 'Operations Depot (Parking Lot A)',
+    id: 'robot-beta',
+    name: 'Robot B',
+    status: 'Available',
+    batteryPct: 91,
+    currentReportId: null,
+    etaMinutes: null,
     lastUpdated: new Date().toISOString(),
   },
-];
+]

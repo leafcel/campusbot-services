@@ -1,35 +1,33 @@
-// src/App.tsx – Router setup with all pages
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { AppProvider } from './context/AppContext'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ToastContainer from './components/Toast'
-import Landing from './pages/Landing'
-import ReportForm from './pages/ReportForm'
-import MyReports from './pages/MyReports'
-import CampusMap from './pages/CampusMap'
+import { AppProvider } from './context/AppContext'
 import AdminDashboard from './pages/AdminDashboard'
+import CampusMapPage from './pages/CampusMap'
+import Landing from './pages/Landing'
+import MyReports from './pages/MyReports'
+import OtherServices from './pages/OtherServices'
+import ReportForm from './pages/ReportForm'
 
 export default function App() {
   return (
     <AppProvider>
       <BrowserRouter>
-        {/* Toast notifications rendered above everything */}
         <ToastContainer />
-
-        <div className="flex flex-col min-h-screen font-body">
+        <div className="flex min-h-screen flex-col bg-app text-slate-900">
           <Navbar />
-
           <main className="flex-1">
             <Routes>
-              <Route path="/"          element={<Landing />} />
-              <Route path="/report"    element={<ReportForm />} />
+              <Route path="/" element={<Landing />} />
+              <Route path="/report" element={<ReportForm />} />
               <Route path="/my-reports" element={<MyReports />} />
-              <Route path="/map"       element={<CampusMap />} />
-              <Route path="/admin"     element={<AdminDashboard />} />
+              <Route path="/map" element={<CampusMapPage />} />
+              <Route path="/services" element={<OtherServices />} />
+              <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="*" element={<Landing />} />
             </Routes>
           </main>
-
           <Footer />
         </div>
       </BrowserRouter>

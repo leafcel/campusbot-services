@@ -2,122 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Global base styles ── */
+:root {
+  color-scheme: light;
+  --app-bg:
+    radial-gradient(circle at top left, rgba(111, 72, 170, 0.12), transparent 28%),
+    linear-gradient(180deg, #f7f4fb 0%, #f2f4f8 52%, #eef2f7 100%);
+}
+
 @layer base {
-  body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    @apply bg-gray-50 text-gray-900 antialiased;
+  html {
+    scroll-behavior: smooth;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  body {
+    min-height: 100vh;
+    background: var(--app-bg);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    @apply text-slate-900 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Lexend Deca', sans-serif;
   }
+
+  button,
+  input,
+  select,
+  textarea {
+    @apply outline-none;
+  }
 }
 
-/* ── Snowflake animation helpers ── */
-.snow-container {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+@layer components {
+  .bg-app {
+    background: var(--app-bg);
+  }
+
+  .panel {
+    @apply rounded-[2rem] border border-white/60 bg-white shadow-[0_30px_90px_rgba(26,18,44,0.08)];
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-western-purple/60;
+  }
+
+  .field-label {
+    @apply mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-slate-500;
+  }
+
+  .field-input {
+    @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 transition focus:border-western-purple focus:ring-4 focus:ring-[rgba(79,38,131,0.1)];
+  }
 }
 
-.snowflake {
-  position: absolute;
-  top: -20px;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 1rem;
-  animation: snowfall linear infinite;
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-/* Each flake gets unique delays/speeds via inline styles */
-
-/* ── Severity dot helper ── */
-.severity-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
+::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.12);
 }
 
-/* ── Map pin pulse ── */
-.map-pin-pulse::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-  animation: pulse-soft 2s ease-in-out infinite;
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 38, 131, 0.35);
+  border-radius: 999px;
 }
 
-/* ── Scrollbar thin ── */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 3px; }
-::-webkit-scrollbar-thumb { background: #c5b3e0; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #4F2683; }
-
-/* ── Slider custom styling ── */
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 6px;
-  border-radius: 3px;
-  background: #e5e7eb;
-  outline: none;
-}
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #4F2683;
-  cursor: pointer;
-  border: 2px solid white;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
-}
-input[type="range"]::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #4F2683;
-  cursor: pointer;
-  border: 2px solid white;
-}
-
-/* ── Step form progress ── */
-.step-connector {
-  flex: 1;
-  height: 2px;
-  background: #e5e7eb;
-  transition: background 0.3s;
-}
-.step-connector.active {
-  background: #4F2683;
-}
-
-/* ── Activity timeline ── */
-.timeline-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #4F2683;
-  border: 2px solid white;
-  box-shadow: 0 0 0 2px #4F2683;
-  flex-shrink: 0;
-}
-
-/* ── Table row hover ── */
-.report-row:hover {
-  background-color: #faf7ff;
-}
-
-/* ── Card hover lift ── */
-.card-hover {
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(79, 38, 131, 0.12);
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 38, 131, 0.55);
 }

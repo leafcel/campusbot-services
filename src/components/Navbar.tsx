@@ -1,123 +1,110 @@
-// src/components/Navbar.tsx – Top navigation bar
+import { Bot, Menu, Snowflake, X, MapPinned, ClipboardList, LayoutDashboard, FilePlus2, Lock, Layers3 } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Snowflake, MapPin, FileText, LayoutDashboard, ClipboardList, Menu, X, ChevronRight } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 
+const baseLinks = [
+  { to: '/', label: 'Home', icon: Snowflake },
+  { to: '/report', label: 'Submit Report', icon: FilePlus2 },
+  { to: '/my-reports', label: 'My Reports', icon: ClipboardList },
+  { to: '/map', label: 'Campus Map', icon: MapPinned },
+  { to: '/services', label: 'Other Services', icon: Layers3 },
+]
+
 export default function Navbar() {
-  const { isOpsMode, setOpsMode } = useApp()
+  const { preferences, setOpsMode } = useApp()
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
 
-  const navLinks = [
-    { href: '/',            label: 'Home',          icon: Snowflake      },
-    { href: '/report',      label: 'Submit Report', icon: FileText       },
-    { href: '/my-reports',  label: 'My Reports',    icon: ClipboardList  },
-    { href: '/map',         label: 'Campus Map',    icon: MapPin         },
-    ...(isOpsMode ? [{ href: '/admin', label: 'Operations', icon: LayoutDashboard }] : []),
-  ]
+  const links = preferences.isOpsMode
+    ? [...baseLinks, { to: '/admin', label: 'Ops Dashboard', icon: LayoutDashboard }]
+    : baseLinks
 
-  const isActive = (href: string) =>
-    href === '/' ? location.pathname === '/' : location.pathname.startsWith(href)
+  const isActive = (target: string) =>
+    target === '/' ? location.pathname === '/' : location.pathname.startsWith(target)
 
   return (
-    <nav className="bg-western-purple shadow-xl sticky top-0 z-50">
-      {/* Main bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+    <nav className="sticky top-0 z-50 border-b border-white/10 bg-[rgba(37,19,63,0.88)] backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <Link to="/" className="flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-western-gold text-western-purple shadow-[0_12px_32px_rgba(240,188,66,0.25)]">
+            <Bot className="h-5 w-5" />
+          </div>
+          <div>
+            <p className="font-display text-sm font-bold tracking-[0.16em] text-white">CAMPUSBOT SERVICES</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-white">Modular Campus Operations</p>
+          </div>
+        </Link>
 
-          {/* Brand */}
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 bg-western-gold rounded-lg flex items-center justify-center
-                            group-hover:scale-105 transition-transform shadow-md">
-              <Snowflake className="w-5 h-5 text-western-purple" />
-            </div>
-            <div className="hidden sm:block">
-              <div className="font-display font-bold text-white text-sm leading-tight">
-                Western Campus Services
-              </div>
-              <div className="text-purple-300 text-xs leading-tight">
-                Snow Response System
-              </div>
-            </div>
-          </Link>
+        <div className="hidden items-center gap-2 lg:flex">
+          {links.map((link) => {
+            const Icon = link.icon
+            const active = isActive(link.to)
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${
+                  active
+                    ? 'bg-white text-western-purple shadow-sm'
+                    : 'text-white hover:bg-white/16 hover:text-white'
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                {link.label}
+              </Link>
+            )
+          })}
+        </div>
 
-          {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map(link => {
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setOpsMode(!preferences.isOpsMode)}
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+              preferences.isOpsMode
+                ? 'border-western-gold bg-western-gold text-western-purple'
+                : 'border-white/20 bg-white/8 text-white hover:bg-white/14'
+            }`}
+          >
+            <Lock className="h-4 w-4" />
+            {preferences.isOpsMode ? 'Ops View' : 'User View'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white lg:hidden"
+            aria-label="Toggle navigation"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <div className="border-t border-white/10 bg-[rgba(37,19,63,0.97)] px-4 py-4 lg:hidden">
+          <div className="space-y-2">
+            {links.map((link) => {
               const Icon = link.icon
-              const active = isActive(link.href)
+              const active = isActive(link.to)
               return (
                 <Link
-                  key={link.href}
-                  to={link.href}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all
-                    ${active
-                      ? 'bg-western-gold text-western-purple'
-                      : 'text-purple-200 hover:bg-western-purple-mid hover:text-white'
-                    }`}
+                  key={link.to}
+                  to={link.to}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold ${
+                    active
+                      ? 'bg-white text-western-purple'
+                      : 'bg-white/8 text-white'
+                  }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="h-4 w-4" />
                   {link.label}
                 </Link>
               )
             })}
           </div>
-
-          {/* Right side */}
-          <div className="flex items-center gap-3">
-            {/* Ops mode toggle */}
-            <button
-              onClick={() => setOpsMode(!isOpsMode)}
-              aria-label="Toggle operations mode"
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold
-                          border transition-all
-                          ${isOpsMode
-                            ? 'bg-western-gold text-western-purple border-western-gold'
-                            : 'border-purple-500 text-purple-300 hover:border-purple-300 hover:text-white'
-                          }`}
-            >
-              <span>{isOpsMode ? '⚙️' : '👤'}</span>
-              <span className="hidden sm:inline">{isOpsMode ? 'Ops View' : 'User View'}</span>
-            </button>
-
-            {/* Mobile menu button */}
-            <button
-              className="md:hidden p-2 rounded-lg text-purple-200 hover:bg-western-purple-mid"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle menu"
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="md:hidden bg-western-purple-dark border-t border-purple-700 px-4 py-3 space-y-1">
-          {navLinks.map(link => {
-            const Icon = link.icon
-            const active = isActive(link.href)
-            return (
-              <Link
-                key={link.href}
-                to={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium
-                  ${active
-                    ? 'bg-western-gold text-western-purple'
-                    : 'text-purple-200 hover:bg-western-purple-mid hover:text-white'
-                  }`}
-              >
-                <span className="flex items-center gap-2">
-                  <Icon className="w-4 h-4" />
-                  {link.label}
-                </span>
-                <ChevronRight className="w-4 h-4 opacity-50" />
-              </Link>
-            )
-          })}
         </div>
       )}
     </nav>
