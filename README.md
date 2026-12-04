@@ -2,7 +2,7 @@
 
 A dispatch web application for the Modular Campus Service Robot, a six-member multidisciplinary engineering project at Western University (ES 1050, January to April 2026).
 
-**Our team placed first in the Robotics category and third overall at Western Engineering's 2026 ES 1050 Winter Showcase.**
+**Our team placed first in the Robotics category and third overall at Western Engineering's 2026 ES 1050 Winter Showcase.** See [project evidence](#project-evidence).
 
 ![Operations dashboard with the report queue, robot fleet and dispatch panel](docs/screenshots/ops-dashboard.png)
 
@@ -56,6 +56,24 @@ The robot was designed and built by the whole six-member team. These areas were 
 | ![Dispatch](docs/screenshots/ops-dispatch.png) Dispatching a robot | ![Complete](docs/screenshots/ops-complete.png) Completing a report |
 
 The screenshots were captured on April 9, 2026. Since then a few labels were reworded to describe the simulation more accurately. Priority scores in the screenshots are higher than a fresh install shows, because the score includes waiting time and the browser had been in use for several days. The map screenshot shows the Google Maps integration working at that time.
+
+## Physical prototype and engineering design
+
+The robot was built by the whole six-member team. These photographs and drawings are here for context. The dispatch app in this repository never connected to the robot or controlled it.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/hardware/completed-prototype.jpg" alt="Completed scaled robot prototype with a white 3D-printed body, four yellow-hubbed wheels, an ultrasonic sensor on top and an attachment plate at the front" width="100%"><br><sub>Completed scaled prototype: 3D-printed body, four-wheel drive base, ultrasonic sensor and a front attachment plate.</sub></td>
+<td width="50%" valign="top"><img src="docs/hardware/internal-electronics-packaging.jpg" alt="Robot with its top cover open, showing an Arduino board and breadboard packaged inside the body" width="100%"><br><sub>Internal packaging: the Arduino board and breadboard sit inside the body, with the quick-attach plate mounted at the front.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/hardware/early-chassis-electronics-integration.jpg" alt="Early open chassis mounted on two gear motors with a breadboard, ultrasonic sensor and motor driver board wired together" width="100%"><br><sub>Earlier build: open chassis on two gear motors, with the breadboard, ultrasonic sensor and motor driver wired in.</sub></td>
+<td width="50%" valign="top"><img src="docs/hardware/full-assembly-exploded-cad.jpg" alt="Exploded CAD drawing of the full robot assembly with numbered parts and a parts list" width="100%"><br><sub>Full assembly, exploded view. The parts list covers the base, panels, frame, four motors and wheels, the quick-attach plate and magnets.</sub><br><br><img src="docs/hardware/quick-attach-exploded-cad.jpg" alt="Exploded CAD drawing of the quick-attach mechanism with a plate, two locking handles and two caps" width="100%"><br><sub>Quick-attach mechanism: the plate on the robot, the attachment, two handles and two caps.</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/hardware/showcase-display.jpg" alt="Showcase table with the prototype robot, the project poster, a laptop showing the dispatch web application and a laptop showing a CAD model of the attachment" width="100%"><br><sub>Winter Showcase table: the prototype beside the project poster, the dispatch app on one laptop and the attachment CAD model on the other (cropped from a larger photo).</sub></td>
+</tr>
+</table>
 
 ## How it works
 
@@ -111,6 +129,13 @@ To enable the map, copy `.env.example` to `.env` (`cp .env.example .env`, or `co
 
 Use the User View / Ops View button in the navigation bar to open the dashboard and the coordinate editor. To reset the demo data, delete the `western-snow-app-v3` entry in the browser's local storage.
 
+## Project evidence
+
+- A teammate's public LinkedIn post about the team's first-place Robotics and third-place overall finish: <https://www.linkedin.com/feed/update/urn:li:activity:7464935272896618498/>
+- My LinkedIn profile, which has more project photographs and descriptions: <https://www.linkedin.com/in/alifashraf/>
+
+These are supporting references, not an official results document from the event.
+
 ## Build and verification
 
 I recovered this project from archived files and re-verified it in December 2026. The original April 2026 commits are preserved in the history. Checked on Node.js 24.14 with npm 11.11:
@@ -147,6 +172,6 @@ I recovered this project from archived files and re-verified it in December 2026
 
 ## Acknowledgements
 
-Thank you to my teammates on the six-member ES 1050 Modular Campus Service Robot team. The robot is the result of the whole team's work.
+Thank you to my teammates on the six-member ES 1050 Modular Campus Service Robot team. The robot is the result of the whole team's work, and the photographs and drawings in `docs/hardware` come from the team's project.
 
 CampusBot Services is a student project and is not affiliated with or endorsed by Western University.
